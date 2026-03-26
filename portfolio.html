@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자동화 포트폴리오 | 김민지 (@minjaja.pdf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #FAF9F6;
+    --bg2:       #F3F1EC;
+    --white:     #FFFFFF;
+    --border:    #E5E2DA;
+    --border2:   #D6D2C8;
+    --text:      #1C1A17;
+    --text2:     #4A4740;
+    --muted:     #8C8880;
+    --muted2:    #C4BFB5;
+
+    /* Project 01 */
+    --p1:        #78C832;
+    --p1-light:  #EDF8DC;
+    --p1-mid:    #C6EDAA;
+    --p1-dark:   #5A9C1F;
+
+    /* Project 02 */
+    --p2:        #3ECFB2;
+    --p2-light:  #DAF6F0;
+    --p2-mid:    #A8E8DC;
+    --p2-dark:   #1FA88C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 249, 246, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 58px;
+  }
+  .nav-logo { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+  .nav-logo span { color: var(--p2-dark); }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 700;
+    padding: 0.18rem 0.6rem; border-radius: 100px; margin-left: 0.3rem;
+  }
+  .nav-badge.p1 { background: var(--p1-light); color: var(--p1-dark); }
+  .nav-badge.p2 { background: var(--p2-light); color: var(--p2-dark); }
+
+  /* ── LAYOUT ── */
+  section { padding: clamp(4.5rem, 9vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+  .inner { max-width: 1080px; margin: 0 auto; }
+
+  .chip {
+    display: inline-flex; align-items: center;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.28rem 0.85rem; border-radius: 100px;
+    margin-bottom: 0.8rem;
+  }
+  .chip-p1 { background: var(--p1-light); color: var(--p1-dark); }
+  .chip-p2 { background: var(--p2-light); color: var(--p2-dark); }
+  .chip-neutral { background: var(--bg2); color: var(--muted); border: 1px solid var(--border); }
+
+  h2 {
+    font-size: clamp(1.75rem, 3.8vw, 2.7rem);
+    font-weight: 900; line-height: 1.2;
+    letter-spacing: -0.03em; margin-bottom: 1rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 80px; position: relative; overflow: hidden;
+  }
+  .hero-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, var(--muted2) 1px, transparent 1px);
+    background-size: 28px 28px; opacity: 0.3; pointer-events: none;
+  }
+  .hero-blob1 {
+    position: absolute; top: -100px; right: -80px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(120,200,50,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-blob2 {
+    position: absolute; bottom: -80px; left: -60px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(62,207,178,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; max-width: 1080px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem; color: var(--muted); margin-bottom: 1.4rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block; width: 28px; height: 2px; background: var(--p2);
+  }
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.04em; margin-bottom: 1.4rem;
+  }
+  .hl-p1 { color: var(--p1-dark); }
+  .hl-p2 { color: var(--p2-dark); }
+  .hero-desc { font-size: 1rem; color: var(--text2); line-height: 1.9; margin-bottom: 2.5rem; }
+  .hero-pills { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .hero-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 100px; padding: 0.5rem 1.1rem;
+    font-size: 0.82rem; font-weight: 700; color: var(--text2);
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .hero-pill:hover { background: var(--bg2); }
+  .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .pill-p1 .dot { background: var(--p1); }
+  .pill-p2 .dot { background: var(--p2); }
+
+  /* mock cards */
+  .hero-cards { position: relative; height: 420px; display: flex; align-items: center; justify-content: center; }
+  .mock-card {
+    position: absolute; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mc-p1-1 { width: 180px; height: 180px; background: linear-gradient(145deg, #1a2a10, #2d4a1a); transform: rotate(-7deg) translate(-110px, 30px); z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+  .mc-p1-2 { width: 195px; height: 195px; background: #fff; transform: rotate(-2deg) translate(-30px, -15px); z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; }
+  .mc-p2-1 { width: 185px; height: 185px; background: linear-gradient(145deg, #0d2e28, #1a4a40); transform: rotate(3deg) translate(60px, 10px); z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+  .mc-p2-2 { width: 170px; height: 170px; background: linear-gradient(145deg, #3ECFB2, #1FA88C); transform: rotate(9deg) translate(120px, -20px); z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+  .hero-cards:hover .mc-p1-1 { transform: rotate(-7deg) translate(-125px, 35px) scale(1.04); }
+  .hero-cards:hover .mc-p1-2 { transform: rotate(-2deg) translate(-35px, -20px) scale(1.05); }
+  .hero-cards:hover .mc-p2-1 { transform: rotate(3deg) translate(70px, 14px) scale(1.04); }
+  .hero-cards:hover .mc-p2-2 { transform: rotate(9deg) translate(135px, -25px) scale(1.04); }
+  .mc-tag { font-size: 0.5rem; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 6px; color: var(--p1); }
+  .mc-title { font-size: 0.62rem; font-weight: 800; color: #fff; line-height: 1.4; }
+  .mc-product { width: 72px; height: 72px; background: linear-gradient(135deg, #f0f0f0, #e0e0e0); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .mc-lines { width: 100%; }
+  .mc-line { font-size: 0.5rem; color: #444; border-bottom: 1px solid #eee; padding: 3px 0; }
+  .mc-line:last-child { border: none; }
+  .mc-meme-tag { font-size: 0.5rem; font-weight: 800; color: rgba(255,255,255,0.7); }
+  .mc-meme-title { font-size: 0.65rem; font-weight: 800; color: #fff; line-height: 1.4; margin-top: 6px; }
+  .mc-white-tag { font-size: 0.5rem; font-weight: 800; color: rgba(255,255,255,0.85); }
+  .mc-white-big { font-size: 0.7rem; font-weight: 900; color: #fff; line-height: 1.3; margin-top: 4px; }
+  .plb {
+    position: absolute; bottom: 8px; left: 8px;
+    font-size: 0.58rem; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 5px; color: #fff;
+  }
+  .plb-p1 { background: var(--p1-dark); }
+  .plb-p2 { background: var(--p2-dark); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 5rem; align-items: start; }
+  .about-avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--p1-light), var(--p2-light)); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; border: 3px solid var(--border); margin-bottom: 1.2rem; }
+  .about-name { font-size: 1.2rem; font-weight: 900; margin-bottom: 0.3rem; }
+  .about-handle { font-size: 0.85rem; color: var(--p2-dark); font-weight: 700; margin-bottom: 1rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .about-tag { font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 100px; background: var(--bg2); color: var(--text2); border: 1px solid var(--border); }
+  .about-desc { font-size: 1rem; color: var(--text2); line-height: 1.9; }
+  .about-desc strong { color: var(--text); font-weight: 700; }
+  .about-quote { margin-top: 1.5rem; padding: 1.2rem 1.5rem; background: var(--bg2); border-left: 3px solid var(--p2); border-radius: 0 10px 10px 0; font-size: 0.95rem; color: var(--text2); font-style: italic; line-height: 1.8; }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 clamp(1.5rem, 5vw, 4rem); }
+
+  /* ── PROJECT SHARED ── */
+  .proj-num { font-size: 4rem; font-weight: 900; line-height: 1; letter-spacing: -0.05em; margin-bottom: -0.3rem; }
+  .pn-p1 { color: var(--p1-light); }
+  .pn-p2 { color: var(--p2-light); }
+
+  .ba-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .ba-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.8rem; }
+  .ba-card.ap1 { border-color: var(--p1-mid); background: var(--p1-light); }
+  .ba-card.ap2 { border-color: var(--p2-mid); background: var(--p2-light); }
+  .ba-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .ba-card.before .ba-label { color: var(--muted); }
+  .ba-card.ap1 .ba-label { color: var(--p1-dark); }
+  .ba-card.ap2 .ba-label { color: var(--p2-dark); }
+  .ba-steps { display: flex; flex-direction: column; gap: 0.5rem; }
+  .ba-step { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; }
+  .ba-step .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 0.58rem; flex-shrink: 0; }
+  .ba-card.before .ba-step { color: var(--muted); }
+  .ba-card.before .dot { background: var(--muted2); }
+  .ba-card.ap1 .ba-step { color: var(--p1-dark); }
+  .ba-card.ap1 .dot { background: var(--p1-dark); }
+  .ba-card.ap2 .ba-step { color: var(--p2-dark); }
+  .ba-card.ap2 .dot { background: var(--p2-dark); }
+  .ba-time { margin-top: 1rem; font-size: 0.82rem; font-weight: 700; }
+  .ba-card.before .ba-time { color: var(--muted); }
+  .ba-card.ap1 .ba-time { color: var(--p1-dark); }
+  .ba-card.ap2 .ba-time { color: var(--p2-dark); }
+
+  .prob-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-bottom: 3.5rem; }
+  .prob-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.6rem; transition: box-shadow 0.25s, border-color 0.25s, transform 0.2s; cursor: default; }
+  .prob-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); transform: translateY(-3px); }
+  .pc-p1:hover { border-color: var(--p1-mid); }
+  .pc-p2:hover { border-color: var(--p2-mid); }
+  .prob-num { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .pc-p1 .prob-num { color: var(--p1-dark); }
+  .pc-p2 .prob-num { color: var(--p2-dark); }
+  .prob-title { font-size: 1rem; font-weight: 800; margin-bottom: 1.2rem; line-height: 1.4; }
+  .pb { margin-bottom: 0.9rem; }
+  .pb-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+  .pb.cause .pb-label { color: #D46B3A; }
+  .pc-p1 .pb.fix .pb-label { color: var(--p1-dark); }
+  .pc-p2 .pb.fix .pb-label { color: var(--p2-dark); }
+  .pb-text { font-size: 0.85rem; color: var(--text2); line-height: 1.7; }
+  .code-snip { display: inline-block; margin-top: 0.5rem; background: #1e1e1e; font-family: 'SF Mono','Menlo',monospace; font-size: 0.74rem; padding: 0.4rem 0.8rem; border-radius: 8px; line-height: 1.5; word-break: break-all; }
+  .code-snip.lime { color: #a8d888; }
+  .code-snip.mint { color: #7de8d8; }
+
+  /* diagram */
+  .diagram-box { background: var(--white); border: 1.5px solid var(--border); border-radius: 22px; padding: 2.5rem; margin-bottom: 3.5rem; }
+  .diagram-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; margin-bottom: 2rem; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .flow-node { background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.9rem 1.3rem; text-align: center; flex: 1; min-width: 120px; transition: border-color 0.2s; }
+  .flow-node:hover { border-color: var(--border2); }
+  .fn-acc-p1 { border-color: var(--p1-mid); background: var(--p1-light); }
+  .fn-acc-p2 { border-color: var(--p2-mid); background: var(--p2-light); }
+  .fn-icon { font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .fn-name { font-size: 0.8rem; font-weight: 800; }
+  .fn-acc-p1 .fn-name { color: var(--p1-dark); }
+  .fn-acc-p2 .fn-name { color: var(--p2-dark); }
+  .fn-desc { font-size: 0.68rem; color: var(--muted); line-height: 1.4; margin-top: 0.2rem; }
+  .flow-arrow { color: var(--muted2); font-size: 1.1rem; flex-shrink: 0; }
+  .flow-children { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .flow-child { flex: 1; min-width: 140px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; text-align: center; transition: background 0.2s; }
+  .flow-child:hover { background: var(--bg); }
+  .fc-name { font-size: 0.75rem; font-weight: 800; font-family: 'SF Mono',monospace; margin-bottom: 0.25rem; }
+  .fcp1 .fc-name { color: var(--p1-dark); }
+  .fcp2 .fc-name { color: var(--p2-dark); }
+  .fc-desc { font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+  .layer-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .ltag { flex: 1; min-width: 90px; border-radius: 8px; padding: 0.6rem 0.8rem; text-align: center; font-size: 0.72rem; font-weight: 700; border: 1px solid; transition: transform 0.15s; }
+  .ltag:hover { transform: translateY(-2px); }
+  .lt1 { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.25); color: #3b82f6; }
+  .lt2 { background: rgba(168,85,247,0.06); border-color: rgba(168,85,247,0.25); color: #a855f7; }
+  .lt3 { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.25); color: #ef4444; }
+  .lt4 { background: var(--p1-light); border-color: var(--p1-mid); color: var(--p1-dark); }
+  .lt5 { background: var(--bg2); border-color: var(--border); color: var(--text2); }
+  .ltag .li { display: block; font-size: 1rem; margin-bottom: 0.3rem; }
+  .ltag .ln { font-size: 0.62rem; color: var(--muted); font-weight: 400; margin-top: 0.2rem; }
+  .larr { color: var(--muted2); font-size: 0.85rem; flex-shrink: 0; }
+
+  /* stats */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.2rem; margin-bottom: 3rem; }
+  .stat-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.5rem; text-align: center; transition: box-shadow 0.2s, transform 0.2s; }
+  .stat-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); transform: translateY(-3px); }
+  .stat-number { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; display: block; }
+  .sn-p1 { color: var(--p1-dark); }
+  .sn-p2 { color: var(--p2-dark); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; display: block; line-height: 1.5; }
+
+  /* gallery */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+  .gi { aspect-ratio: 1; background: var(--white); border: 1.5px dashed var(--border2); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+  .gi:hover { transform: scale(1.03); border-style: solid; }
+  .gi-p1:hover { border-color: var(--p1); background: var(--p1-light); }
+  .gi-p2:hover { border-color: var(--p2); background: var(--p2-light); }
+  .gi-num { position: absolute; top: 9px; left: 11px; font-size: 0.6rem; font-weight: 800; color: var(--muted); }
+  .gi-icon { font-size: 1.6rem; opacity: 0.4; }
+  .gi-label { font-size: 0.7rem; color: var(--muted); text-align: center; padding: 0 0.5rem; }
+
+  /* retro */
+  #retro { background: var(--white); }
+  .retro-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+  .retro-quote { font-size: clamp(1.2rem, 2.5vw, 1.75rem); font-weight: 900; line-height: 1.5; letter-spacing: -0.02em; margin-bottom: 2.5rem; }
+  .retro-quote .hl { color: var(--p2-dark); }
+  .learnings { display: flex; flex-direction: column; gap: 0.8rem; text-align: left; }
+  .learn { display: flex; align-items: flex-start; gap: 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; }
+  .learn-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .learn-text { font-size: 0.9rem; color: var(--text2); line-height: 1.7; }
+  .learn-text strong { color: var(--text); font-weight: 700; }
+
+  /* stack */
+  .stack-grid { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+  .sbadge { display: flex; align-items: center; gap: 0.6rem; background: var(--white); border: 1.5px solid var(--border); border-radius: 100px; padding: 0.55rem 1.1rem; font-size: 0.85rem; font-weight: 700; transition: border-color 0.2s, background 0.2s; }
+  .sbadge:hover { background: var(--bg2); border-color: var(--border2); }
+  .sb-role { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+  .final-note { margin-top: 2.5rem; padding: 1.5rem 2rem; background: linear-gradient(135deg, var(--p1-light), var(--p2-light)); border-radius: 16px; font-size: 0.92rem; color: var(--text2); line-height: 1.85; border: 1px solid var(--border); }
+  .final-note strong { color: var(--text); font-weight: 700; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--border); padding: 2.5rem clamp(1.5rem, 5vw, 4rem); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-left { font-size: 0.85rem; color: var(--muted); }
+  .footer-left strong { color: var(--text); }
+  .footer-right a { font-size: 0.82rem; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 100px; transition: border-color 0.2s, color 0.2s; }
+  .footer-right a:hover { border-color: var(--p2); color: var(--p2-dark); }
+
+  /* vol badge */
+  .vol-badge { display: inline-flex; align-items: center; background: var(--p2-light); border: 1px solid var(--p2-mid); border-radius: 10px; padding: 0.6rem 1.2rem; font-size: 0.82rem; font-weight: 700; color: var(--p2-dark); }
+
+  /* animations */
+  .fi { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fi.d1 { transition-delay: 0.1s; }
+  .fi.d2 { transition-delay: 0.2s; }
+  .fi.d3 { transition-delay: 0.3s; }
+  .fi.visible { opacity: 1; transform: none; }
+
+  /* responsive */
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-cards { height: 280px; }
+    .mc-p1-1 { width: 140px; height: 140px; transform: rotate(-7deg) translate(-80px, 20px); }
+    .mc-p1-2 { width: 150px; height: 150px; transform: rotate(-2deg) translate(-22px, -12px); }
+    .mc-p2-1 { width: 145px; height: 145px; transform: rotate(3deg) translate(45px, 8px); }
+    .mc-p2-2 { width: 130px; height: 130px; transform: rotate(9deg) translate(90px, -15px); }
+    .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .ba-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .flow { flex-direction: column; align-items: stretch; }
+    .flow-arrow { transform: rotate(90deg); align-self: center; }
+    .larr { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">minjaja<span>.pdf</span></div>
+  <ul class="nav-links">
+    <li><a href="#project1">카드뉴스 자동화 <span class="nav-badge p1">01</span></a></li>
+    <li><a href="#project2">김밈지 자동화 <span class="nav-badge p2">02</span></a></li>
+    <li><a href="#retro">회고</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">포트폴리오 · 2025</div>
+      <h1>콘텐츠 마케터가<br><span class="hl-p1">Claude</span>랑 함께<br><span class="hl-p2">반복 작업을</span><br>날려버린 기록</h1>
+      <p class="hero-desc">
+        개발자가 아니라서 더 오래 걸렸고,<br>
+        그래서 하나씩 막히고 뚫는 과정이 더 재밌었음.<br>
+        삽질 총 9번, 시스템 2개, 지금도 쓰는 중.
+      </p>
+      <div class="hero-pills">
+        <a href="#project1" class="hero-pill pill-p1"><span class="dot"></span>카드뉴스 자동화 파이프라인</a>
+        <a href="#project2" class="hero-pill pill-p2"><span class="dot"></span>김밈지 밈카드 자동화</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="mock-card mc-p1-1">
+        <div class="mc-tag">@minjaja.pdf</div>
+        <div class="mc-title">이번 주<br>마케터가 주목한<br>콘텐츠</div>
+        <span class="plb plb-p1">PROJECT 01</span>
+      </div>
+      <div class="mock-card mc-p1-2">
+        <div class="mc-product">🧢</div>
+        <div class="mc-lines">
+          <div class="mc-line">아이템 : 브랜드 A</div>
+          <div class="mc-line">아이템 : 브랜드 B</div>
+          <div class="mc-line">아이템 : 브랜드 C</div>
+        </div>
+      </div>
+      <div class="mock-card mc-p2-1">
+        <div class="mc-meme-tag">김밈지 VOL.02</div>
+        <div class="mc-meme-title">그 정도<br>판단 능력은<br>있습니다.</div>
+        <span class="plb plb-p2">PROJECT 02</span>
+      </div>
+      <div class="mock-card mc-p2-2">
+        <div class="mc-white-tag">울어요 연착 ㄴ</div>
+        <div class="mc-white-big">VOL.01<br>김밈지</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner inner">
+    <div class="fi">
+      <div class="about-avatar">😸</div>
+      <div class="about-name">김민지</div>
+      <div class="about-handle">@minjaja.pdf</div>
+      <div class="about-tags">
+        <span class="about-tag">콘텐츠 마케터</span>
+        <span class="about-tag">야구업계</span>
+        <span class="about-tag">프리랜서 전환 중</span>
+        <span class="about-tag">밈 수집가</span>
+      </div>
+    </div>
+    <div class="fi d1">
+      <div class="chip chip-neutral">About</div>
+      <h2>나는 이런 사람이에요</h2>
+      <p class="about-desc">
+        야구업계에서 콘텐츠 마케팅을 하면서 인스타그램을 운영하고 있어요.
+        <strong>밈 큐레이션 시리즈 '김밈지'</strong>를 정기 연재하고,
+        카드뉴스 콘텐츠를 꾸준히 올리는데—매번 같은 작업을 반복하는 게 너무 비효율적이라는 생각이 들었어요.<br><br>
+        개발을 전혀 모르는 상태에서 <strong>Claude Code를 파트너로 삼아</strong>
+        카드뉴스 자동화 시스템 두 개를 직접 만들었어요.
+        막히면 에러 메시지 붙여넣고, 해결되면 다음 문제로 넘어가는 방식으로.
+      </p>
+      <div class="about-quote">
+        "Claude는 도구인데, 도구를 잘 쓰려면 먼저 내가 시스템을 설계해야 했다"
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECT 01 -->
+<section id="project1">
+  <div class="inner">
+
+    <div class="fi" style="margin-bottom:3rem;">
+      <div class="proj-num pn-p1">01</div>
+      <div class="chip chip-p1">Project 01</div>
+      <h2>인스타 카드뉴스<br>자동화 파이프라인</h2>
+      <p style="color:var(--text2);font-size:1rem;margin-top:0.8rem;max-width:560px;line-height:1.85;">
+        config.json 하나 쓰고 명령어 한 줄 실행하면<br>SVG 7장 + 인스타 캡션이 자동으로 만들어지는 시스템.
+      </p>
+    </div>
+
+    <div class="ba-row fi d1">
+      <div class="ba-card before">
+        <div class="ba-label">Before — 수동 작업</div>
+        <div class="ba-steps">
+          <div class="ba-step"><span class="dot"></span>Figma 새 파일 열기</div>
+          <div class="ba-step"><span class="dot"></span>슬라이드 틀 복붙</div>
+          <div class="ba-step"><span class="dot"></span>배경 사진 하나씩 교체</div>
+          <div class="ba-step"><span class="dot"></span>텍스트 7장 수동 입력</div>
+          <div class="ba-step"><span class="dot"></span>누끼 따기 (포샵 or 앱)</div>
+          <div class="ba-step"><span class="dot"></span>캡션 따로 작성</div>
+          <div class="ba-step"><span class="dot"></span>내보내기 × 7</div>
+        </div>
+        <div class="ba-time">⏱ 한 세트 2~3시간</div>
+      </div>
+      <div class="ba-card ap1">
+        <div class="ba-label">After — 자동화</div>
+        <div class="ba-steps">
+          <div class="ba-step"><span class="dot"></span>config.json 작성</div>
+          <div class="ba-step"><span class="dot"></span>photos/ 폴더에 사진 넣기</div>
+          <div class="ba-step"><span class="dot"></span>python3 generate.py 실행</div>
+          <div class="ba-step"><span class="dot"></span>Figma에서 세부 수정</div>
+          <div class="ba-step"><span class="dot"></span>게시</div>
+        </div>
+        <div class="ba-time">⚡ 약 20분</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;font-weight:800;color:var(--text2);margin-bottom:1.2rem;" class="fi">🔧 막혔던 것들 — 5가지 삽질</p>
+
+    <div class="prob-grid">
+      <div class="prob-card pc-p1 fi">
+        <div class="prob-num">Problem 01</div>
+        <div class="prob-title">한국어 폰트가 Figma에서 깨짐</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">파일명 <code>OkDanDan-Bold.ttf</code>랑 폰트 내부 실제 패밀리명이 달랐음. SVG에 파일명 그대로 쓰니까 Figma가 폰트를 못 찾는 것.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text">TTF/OTF 바이너리에서 <strong>name 테이블(ID 1, 2)을 직접 파싱</strong>해서 실제 폰트명을 읽어오는 코드 작성.</div><div class="code-snip lime">parse_name_table(font_path, nameID=1)</div></div>
+      </div>
+      <div class="prob-card pc-p1 fi d1">
+        <div class="prob-num">Problem 02</div>
+        <div class="prob-title">Figma에 SVG 붙여넣기가 안 됨</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">Cmd+V를 눌러도 캔버스 포커스가 없어서 씹힘. 클립보드엔 있는데 화면에 안 나타나는 상황.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text">Edit 메뉴 → 붙여넣기로 우회. 슬라이드 겹침 문제도 함께 발견 — 붙여넣기 전 <strong>Escape로 선택 해제</strong>로 해결.</div></div>
+      </div>
+      <div class="prob-card pc-p1 fi d2">
+        <div class="prob-num">Problem 03</div>
+        <div class="prob-title">색상 배경엔 제품 이미지가 안 보임</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">배경이 이미지일 때만 제품을 합성하는 코드였음. <code>linearGradient</code> 배경일 땐 제품 삽입 경로 자체가 없었음.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text">색상 배경일 때도 SVG <code>&lt;image&gt;</code>로 제품을 <strong>독립 레이어</strong>로 삽입. 배경 종류 무관하게 항상 올라옴.</div></div>
+      </div>
+      <div class="prob-card pc-p1 fi">
+        <div class="prob-num">Problem 04</div>
+        <div class="prob-title">Figma에서 레이어를 따로 못 건드림</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">배경 + 제품을 PIL로 합성해서 JPEG 1장으로 내보냈음. Figma에 붙이면 그냥 사진 한 장 — 각각 수정 불가.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text">배경 / 인물 / 제품을 처음부터 <strong>별도 &lt;image&gt; 레이어로 분리</strong> 생성. Figma에서 각각 독립 선택·이동·교체 가능.</div></div>
+      </div>
+      <div class="prob-card pc-p1 fi d1">
+        <div class="prob-num">Problem 05</div>
+        <div class="prob-title">파일명 관리가 너무 번거로움</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">config.json에 파일 경로를 전부 수동 입력해야 했음. 슬라이드 늘어날수록 관리가 커지고, 오타 하나에 에러 터짐.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text"><strong>photos/ 폴더 자동 스캔 + 파일명 키워드로 역할 자동 판별.</strong> 파일명 규칙만 지키면 알아서 분류됨.</div><div class="code-snip lime">"2-제품 누끼.jpg" → 슬라이드2, 제품, 누끼필요</div></div>
+      </div>
+    </div>
+
+    <div class="diagram-box fi">
+      <div class="diagram-title">최종 시스템 구조</div>
+      <div class="flow">
+        <div class="flow-node"><div class="fn-icon">📄</div><div class="fn-name">config.json</div><div class="fn-desc">텍스트, 레이아웃<br>콘셉트 기획</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-acc-p1"><div class="fn-icon">🐍</div><div class="fn-name">generate.py</div><div class="fn-desc">총지휘관</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="fn-icon">📁</div><div class="fn-name">output/</div><div class="fn-desc">SVG 7장 + 캡션.txt</div></div>
+      </div>
+      <div class="flow-children">
+        <div class="flow-child fcp1"><div class="fc-name">_scan_photos</div><div class="fc-desc">photos/ 자동 스캔<br>파일명으로 역할 판별</div></div>
+        <div class="flow-child fcp1"><div class="fc-name">bg_remover</div><div class="fc-desc">rembg 활용<br>누끼 자동 제거</div></div>
+        <div class="flow-child fcp1"><div class="fc-name">composer</div><div class="fc-desc">SVG 생성<br>레이어 분리</div></div>
+        <div class="flow-child fcp1"><div class="fc-name">_write_caption</div><div class="fc-desc">인스타 캡션<br>자동 생성</div></div>
+      </div>
+      <div class="layer-row">
+        <div class="ltag lt1"><span class="li">🖼️</span>배경<span class="ln">이미지 or 그라디언트</span></div>
+        <div class="larr">→</div>
+        <div class="ltag lt2"><span class="li">👤</span>인물<span class="ln">누끼 레이어</span></div>
+        <div class="larr">→</div>
+        <div class="ltag lt3"><span class="li">📦</span>제품<span class="ln">독립 이미지</span></div>
+        <div class="larr">→</div>
+        <div class="ltag lt4"><span class="li">🌈</span>그라디언트<span class="ln">오버레이</span></div>
+        <div class="larr">→</div>
+        <div class="ltag lt5"><span class="li">✏️</span>텍스트<span class="ln">폰트 정확 매핑</span></div>
+      </div>
+    </div>
+
+    <div class="stats-row fi">
+      <div class="stat-card"><span class="stat-number sn-p1">90<small style="font-size:1.2rem;">%</small></span><span class="stat-label">반복 작업 감소</span></div>
+      <div class="stat-card"><span class="stat-number sn-p1">20<small style="font-size:1.2rem;">분</small></span><span class="stat-label">한 세트 완성<br><small>(이전: 2~3시간)</small></span></div>
+      <div class="stat-card"><span class="stat-number sn-p1">3<small style="font-size:1.2rem;">종</small></span><span class="stat-label">레이아웃 타입</span></div>
+      <div class="stat-card"><span class="stat-number sn-p1">7<small style="font-size:1.2rem;">장</small></span><span class="stat-label">자동 생성 슬라이드</span></div>
+    </div>
+
+    <div class="fi">
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;">📸 결과물 갤러리 — output/ 폴더</p>
+      <div class="gallery-grid">
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 01</span><span class="gi-icon">🖼️</span><span class="gi-label">커버 (기본형)</span></div>
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 02</span><span class="gi-icon">📦</span><span class="gi-label">아이템 소개</span></div>
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 03</span><span class="gi-icon">🎭</span><span class="gi-label">인물 / 짤</span></div>
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 04</span><span class="gi-icon">🏆</span><span class="gi-label">컬렉션 (누끼형)</span></div>
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 05</span><span class="gi-icon">💬</span><span class="gi-label">코멘트</span></div>
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 06</span><span class="gi-icon">📊</span><span class="gi-label">정보 정리</span></div>
+        <div class="gi gi-p1"><span class="gi-num">SLIDE 07</span><span class="gi-icon">🔚</span><span class="gi-label">마무리</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECT 02 -->
+<section id="project2" style="background:var(--white);">
+  <div class="inner">
+
+    <div class="fi" style="margin-bottom:3rem;">
+      <div class="proj-num pn-p2">02</div>
+      <div class="chip chip-p2">Project 02</div>
+      <h2>김밈지<br>밈카드 자동화 시스템</h2>
+      <p style="color:var(--text2);font-size:1rem;margin-top:0.8rem;max-width:560px;line-height:1.85;">
+        밈 이름이랑 이미지만 넣으면 카드뉴스 6장 + 인스타 캡션이 자동으로 만들어지는 시스템. '김밈지' 시리즈 전용.
+      </p>
+    </div>
+
+    <div style="background:var(--p2-light);border:1.5px solid var(--p2-mid);border-radius:18px;padding:1.8rem;margin-bottom:2.5rem;" class="fi d1">
+      <div style="font-size:0.72rem;font-weight:800;color:var(--p2-dark);letter-spacing:0.1em;margin-bottom:0.8rem;text-transform:uppercase;">김밈지 시리즈란?</div>
+      <p style="font-size:0.95rem;color:var(--text2);line-height:1.85;">"이번 주 마케터가 주목한 밈"을 큐레이션해서 올리는 인스타그램 정기 시리즈. 밈의 <strong>유래 → 확산 맥락 → 실전 사용법</strong>을 카드뉴스 6장으로 정리함. 매회 같은 디자인 시스템을 반복 적용하는 게 비효율적이어서 자동화 시작.</p>
+    </div>
+
+    <div class="ba-row fi">
+      <div class="ba-card before">
+        <div class="ba-label">Before — 수동 작업</div>
+        <div class="ba-steps">
+          <div class="ba-step"><span class="dot"></span>Figma에서 템플릿 복붙</div>
+          <div class="ba-step"><span class="dot"></span>슬라이드 6장 텍스트 교체</div>
+          <div class="ba-step"><span class="dot"></span>밈 이미지 각 슬라이드 삽입</div>
+          <div class="ba-step"><span class="dot"></span>폰트·색상 시스템 재적용</div>
+          <div class="ba-step"><span class="dot"></span>캡션 별도 작성</div>
+          <div class="ba-step"><span class="dot"></span>내보내기 × 6</div>
+        </div>
+        <div class="ba-time">⏱ 한 회차 2시간+</div>
+      </div>
+      <div class="ba-card ap2">
+        <div class="ba-label">After — 자동화</div>
+        <div class="ba-steps">
+          <div class="ba-step"><span class="dot"></span>밈 이름 + 설명 입력</div>
+          <div class="ba-step"><span class="dot"></span>이미지 5장 폴더에 넣기</div>
+          <div class="ba-step"><span class="dot"></span>python generate_svgs.py 실행</div>
+          <div class="ba-step"><span class="dot"></span>Figma import → 세부 수정</div>
+          <div class="ba-step"><span class="dot"></span>게시</div>
+        </div>
+        <div class="ba-time">⚡ 대폭 단축</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;font-weight:800;color:var(--text2);margin-bottom:1.2rem;" class="fi">🔧 막혔던 것들 — 4가지 삽질</p>
+
+    <div class="prob-grid">
+      <div class="prob-card pc-p2 fi">
+        <div class="prob-num">Problem 01</div>
+        <div class="prob-title">SVG에서 텍스트를 읽을 수가 없음</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">Figma에서 내보낸 SVG는 텍스트가 전부 <strong>path로 변환</strong>됨. Claude한테 디자인 규칙 학습시키려고 줬더니 읽지 못하는 것.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text">Python 스크립트로 그라디언트 색상값, rect 좌표, fill 색상만 추출 + PNG 6장 시각 분석 병행 → 디자인 규칙을 역추출 성공.</div></div>
+      </div>
+      <div class="prob-card pc-p2 fi d1">
+        <div class="prob-num">Problem 02</div>
+        <div class="prob-title">Figma에서 이미지가 안 보임</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">처음엔 이미지 경로를 <code>file:///</code>로만 참조했음. Figma는 로컬 파일 경로를 지원 안 함 → 빈 영역만 표시됨.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text"><strong>base64로 이미지를 SVG 안에 직접 임베딩.</strong> 파일 하나에 이미지까지 전부 포함되니 Figma에서 완전 호환.</div><div class="code-snip mint">href="data:image/png;base64,..."</div></div>
+      </div>
+      <div class="prob-card pc-p2 fi d2">
+        <div class="prob-num">Problem 03</div>
+        <div class="prob-title">Figma 자동 열기 스크립트가 오류</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text"><code>open -a Figma file.svg</code>로 실행하면 "SVG를 가져오려면 열려 있는 파일에 추가하세요" 오류. 새 파일에 바로 열리지 않음.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text"><strong>AppleScript로 Figma 실행 → Cmd+N 새 파일 생성 후 import.</strong> + 드래그앤드롭 가이드 병행 제공.</div><div class="code-snip mint">tell app "Figma" to activate</div></div>
+      </div>
+      <div class="prob-card pc-p2 fi d3">
+        <div class="prob-num">Problem 04</div>
+        <div class="prob-title">Pretendard ExtraBold가 Bold로 잘못 매핑</div>
+        <div class="pb cause"><div class="pb-label">📍 원인</div><div class="pb-text">fallback으로 <code>'Pretendard'</code>를 함께 지정했더니, Figma가 이걸 보고 weight 800을 Bold(700)로 처리하는 버그.</div></div>
+        <div class="pb fix"><div class="pb-label">✅ 해결</div><div class="pb-text"><strong>fallback 제거하고 단독 지정.</strong> <code>'Pretendard ExtraBold'</code>만 쓰면 ExtraBold로 정확히 매핑됨.</div><div class="code-snip mint">font-family="'Pretendard ExtraBold'"</div></div>
+      </div>
+    </div>
+
+    <div class="diagram-box fi">
+      <div class="diagram-title">최종 시스템 구조</div>
+      <div class="flow">
+        <div class="flow-node"><div class="fn-icon">📝</div><div class="fn-name">밈 정보 입력</div><div class="fn-desc">이름 + 설명<br>이미지 5장</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-acc-p2"><div class="fn-icon">🐍</div><div class="fn-name">generate_svgs.py</div><div class="fn-desc">SVG 생성 엔진</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="fn-icon">🎨</div><div class="fn-name">Figma import</div><div class="fn-desc">세부 수정 후 게시</div></div>
+      </div>
+      <div class="flow-children">
+        <div class="flow-child fcp2"><div class="fc-name">디자인 규칙.md</div><div class="fc-desc">Claude가 매 요청마다 로드하는 디자인 시스템 문서</div></div>
+        <div class="flow-child fcp2"><div class="fc-name">base64 임베딩</div><div class="fc-desc">이미지를 SVG 안에 직접 포함 → Figma 완전 호환</div></div>
+        <div class="flow-child fcp2"><div class="fc-name">스킬 파일</div><div class="fc-desc">반복 요청을 한 줄로 처리하는 Claude 스킬</div></div>
+      </div>
+    </div>
+
+    <div class="fi">
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;">📸 실제 적용 — 김밈지 시리즈</p>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+        <div class="vol-badge">vol.01 · 울어요 연착 ㄴ</div>
+        <div class="vol-badge">vol.02 · 그정도 판단 능력은 있습니다.</div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gi gi-p2"><span class="gi-num">SLIDE 01</span><span class="gi-icon">🖼️</span><span class="gi-label">커버</span></div>
+        <div class="gi gi-p2"><span class="gi-num">SLIDE 02</span><span class="gi-icon">📖</span><span class="gi-label">밈 유래</span></div>
+        <div class="gi gi-p2"><span class="gi-num">SLIDE 03</span><span class="gi-icon">📡</span><span class="gi-label">확산 맥락</span></div>
+        <div class="gi gi-p2"><span class="gi-num">SLIDE 04</span><span class="gi-icon">🎯</span><span class="gi-label">실전 상황</span></div>
+        <div class="gi gi-p2"><span class="gi-num">SLIDE 05</span><span class="gi-icon">💼</span><span class="gi-label">브랜드 활용</span></div>
+        <div class="gi gi-p2"><span class="gi-num">SLIDE 06</span><span class="gi-icon">🔚</span><span class="gi-label">마무리</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RETRO -->
+<section id="retro">
+  <div class="inner">
+    <div class="retro-wrap fi">
+      <div class="chip chip-neutral" style="margin-bottom:1.5rem;">회고</div>
+      <div class="retro-quote">
+        "Claude는 도구인데,<br>도구를 잘 쓰려면<br><span class="hl">먼저 내가 시스템을<br>설계해야 했다"</span>
+      </div>
+      <div class="learnings">
+        <div class="learn">
+          <span class="learn-icon">💡</span>
+          <div class="learn-text"><strong>에러 메시지가 가장 좋은 설계 문서였다.</strong> 막힐 때마다 에러를 Claude에게 붙여넣고, 설명을 들으면서 구조 자체를 이해하게 됐음.</div>
+        </div>
+        <div class="learn">
+          <span class="learn-icon">🧩</span>
+          <div class="learn-text"><strong>자동화는 반복이 분명한 일에만 쓴다.</strong> 매회 같은 구조면 자동화할 가치가 있고, 그 판단 자체가 사람이 해야 할 일.</div>
+        </div>
+        <div class="learn">
+          <span class="learn-icon">🛠️</span>
+          <div class="learn-text"><strong>개발 경험이 없어도 된다. 단, 시스템 사고는 필요하다.</strong> 입력/처리/출력의 흐름을 명확히 쓸 수 있으면, 코드는 Claude가 채워줌.</div>
+        </div>
+        <div class="learn">
+          <span class="learn-icon">🔁</span>
+          <div class="learn-text"><strong>한 번 만들면 계속 쓰게 된다.</strong> 처음엔 "이게 될까?"였는데 지금은 매 회차 당연하게 실행하고 있음.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section style="background:var(--white);">
+  <div class="inner">
+    <div class="fi">
+      <div class="chip chip-neutral">Tech Stack</div>
+      <h2>사용한 도구들</h2>
+    </div>
+    <div class="stack-grid fi d1">
+      <div class="sbadge"><span>🐍</span><span>Python</span><span class="sb-role">SVG 생성 · 파일 처리</span></div>
+      <div class="sbadge"><span>🤖</span><span>Claude Code</span><span class="sb-role">코드 작성 파트너</span></div>
+      <div class="sbadge"><span>🎨</span><span>Figma</span><span class="sb-role">최종 편집 · 내보내기</span></div>
+      <div class="sbadge"><span>✂️</span><span>rembg</span><span class="sb-role">AI 누끼 제거</span></div>
+      <div class="sbadge"><span>🖼️</span><span>Pillow</span><span class="sb-role">이미지 처리</span></div>
+      <div class="sbadge"><span>📝</span><span>SVG</span><span class="sb-role">벡터 슬라이드 포맷</span></div>
+      <div class="sbadge"><span>🍎</span><span>AppleScript</span><span class="sb-role">Figma 자동 실행</span></div>
+      <div class="sbadge"><span>📋</span><span>JSON / Markdown</span><span class="sb-role">콘텐츠 입력 · 규칙 문서</span></div>
+    </div>
+    <div class="final-note fi d2">
+      이 시스템들을 만드는 데 개발 경험은 없었어요.
+      막힐 때마다 <strong>Claude Code에게 상황을 설명하고, 코드를 받고,
+      실행해서 에러 메시지를 다시 붙여넣는</strong> 방식으로 진행했어요.
+      그래서 어떤 부분에서 왜 막혔는지, 어떻게 우회했는지가
+      코드보다 더 중요한 기록이라고 생각해서 이 페이지를 만들었어요.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>김민지</strong> · 콘텐츠 마케터 · 야구 × 밈 × 마케팅<br>
+    <span style="font-size:0.77rem;color:var(--muted2);">카드뉴스 자동화 포트폴리오 · 2025</span>
+  </div>
+  <div class="footer-right">
+    <a href="https://www.instagram.com/minjaja.pdf/" target="_blank">@minjaja.pdf ↗</a>
+  </div>
+</footer>
+
+<style>
+  /* ── EDIT MODE ─────────────────────────────────────────────── */
+  #edit-fab {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9000;
+    background: #1C1A17; color: #fff;
+    border: none; border-radius: 100px; padding: .72rem 1.4rem;
+    font-size: .88rem; font-weight: 700; font-family: inherit;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    transition: background .2s, transform .15s;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  #edit-fab:hover { background: #383430; transform: translateY(-2px); }
+  #edit-fab.active { background: #3ECFB2; color: #0d2e28; }
+
+  #edit-banner {
+    position: fixed; top: 58px; left: 0; right: 0; z-index: 8999;
+    background: #1C1A17; color: #fff;
+    padding: .65rem 1.5rem; font-size: .82rem;
+    display: none; align-items: center; justify-content: space-between;
+    gap: .8rem; flex-wrap: wrap;
+    border-bottom: 2px solid #3ECFB2;
+  }
+  #edit-banner.on { display: flex; }
+  #edit-banner span { opacity: .85; }
+  .eb-btns { display: flex; gap: .5rem; }
+  .eb-btns button {
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px; padding: .35rem .85rem;
+    font-size: .78rem; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: background .15s;
+  }
+  .eb-btns button:hover { background: rgba(255,255,255,.12); }
+  #eb-save { border-color: #3ECFB2; color: #3ECFB2; }
+  #eb-save:hover { background: rgba(62,207,178,.15) !important; }
+
+  #edit-tb {
+    position: fixed; z-index: 9001;
+    background: #1C1A17; border-radius: 10px;
+    padding: .35rem .42rem;
+    display: none; align-items: center; gap: .2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,.3);
+    white-space: nowrap;
+  }
+  #edit-tb.on { display: flex; }
+  #edit-tb button {
+    background: none; border: none; color: #fff;
+    border-radius: 6px; padding: .3rem .65rem;
+    font-size: .8rem; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    transition: background .15s;
+  }
+  #edit-tb button:hover { background: rgba(255,255,255,.15); }
+  #edit-tb b, #edit-tb i { pointer-events: none; }
+  .tb-sep { width: 1px; height: 18px; background: rgba(255,255,255,.2); margin: 0 .1rem; }
+
+  /* 편집 가능 요소 표시 */
+  body.edit-mode [data-ed] {
+    outline: 1.5px dashed rgba(62,207,178,.4);
+    border-radius: 3px; cursor: text;
+    transition: outline-color .15s, background .15s;
+  }
+  body.edit-mode [data-ed]:hover {
+    outline-color: #3ECFB2;
+    background: rgba(62,207,178,.05);
+  }
+  body.edit-mode [data-ed]:focus {
+    outline: 2px solid #3ECFB2;
+    outline-offset: 2px;
+    background: rgba(62,207,178,.04);
+  }
+
+  /* 갤러리 이미지 업로드 오버레이 */
+  body.edit-mode .gi { cursor: pointer !important; }
+  body.edit-mode .gi::after {
+    content: '📁 클릭해서 이미지 업로드';
+    position: absolute; inset: 0;
+    background: rgba(62,207,178,.9); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem; font-weight: 800; color: #0d2e28;
+    opacity: 0; transition: opacity .2s; z-index: 2;
+  }
+  body.edit-mode .gi:hover::after { opacity: 1; }
+  .gi img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
+</style>
+
+<script>
+  // Fade-in on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+  // ── EDIT MODE ──────────────────────────────────────────────────
+  (function () {
+    'use strict';
+
+    const EDITABLE_SEL = [
+      'h1','h2',
+      '.hero-eyebrow','.hero-desc',
+      '.about-name','.about-handle','.about-tag','.about-desc','.about-quote',
+      '.ba-label','.ba-time',
+      '.prob-num','.prob-title','.pb-label','.pb-text',
+      '.stat-number','.stat-label','.gi-label',
+      '.retro-quote','.learn-text',
+      '.fn-name','.fn-desc','.fc-name','.fc-desc',
+      '.vol-badge','.final-note','.diagram-title'
+    ].join(',');
+
+    let isOn = false, giTarget = null, tbTimer = null;
+
+    function mk(tag, attr, html) {
+      const el = document.createElement(tag);
+      if (attr) Object.entries(attr).forEach(([k,v]) => el.setAttribute(k, v));
+      if (html !== undefined) el.innerHTML = html;
+      return el;
+    }
+
+    const fab = mk('button', {id:'edit-fab'}, '✏️ 편집');
+    const banner = mk('div', {id:'edit-banner'}, `
+      <span>✏️ 편집 모드 — 텍스트 클릭해서 수정 · 갤러리 이미지 칸 클릭해서 사진 교체</span>
+      <div class="eb-btns">
+        <button id="eb-save">💾 저장 (다운로드)</button>
+        <button id="eb-done">종료</button>
+      </div>`);
+    const tb = mk('div', {id:'edit-tb'}, `
+      <button data-cmd="bold"><b>B</b></button>
+      <button data-cmd="italic"><i>I</i></button>
+      <div class="tb-sep"></div>
+      <button id="tb-link">🔗 링크 삽입</button>
+      <button id="tb-rm">링크 제거</button>`);
+    const imgInput = mk('input', {type:'file', accept:'image/*'});
+    imgInput.style.display = 'none';
+
+    document.body.append(fab, banner, tb, imgInput);
+
+    // 편집 모드 ON/OFF
+    function setOn(v) {
+      isOn = v;
+      document.body.classList.toggle('edit-mode', v);
+      fab.classList.toggle('active', v);
+      fab.textContent = v ? '✕ 편집 중' : '✏️ 편집';
+      banner.classList.toggle('on', v);
+
+      document.querySelectorAll(EDITABLE_SEL).forEach(el => {
+        if (el.closest('#edit-fab,#edit-banner,#edit-tb')) return;
+        el.contentEditable = v ? 'true' : 'false';
+        el.spellcheck = false;
+        if (v) el.dataset.ed = '';
+        else delete el.dataset.ed;
+      });
+
+      if (v) initGiClicks();
+      else hideTb();
+    }
+
+    // 갤러리 이미지 업로드
+    function initGiClicks() {
+      document.querySelectorAll('.gi:not([data-gi-ready])').forEach(gi => {
+        gi.dataset.giReady = '1';
+        gi.addEventListener('click', function(e) {
+          if (!isOn) return;
+          giTarget = this;
+          imgInput.click();
+          e.preventDefault(); e.stopPropagation();
+        });
+      });
+    }
+
+    imgInput.addEventListener('change', function () {
+      if (!this.files[0] || !giTarget) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        giTarget.innerHTML = `<img src="${ev.target.result}" alt="갤러리 이미지">`;
+      };
+      reader.readAsDataURL(this.files[0]);
+      this.value = '';
+    });
+
+    // 플로팅 툴바
+    function showTb(el) {
+      clearTimeout(tbTimer);
+      const r = el.getBoundingClientRect();
+      tb.style.top  = Math.max(70, r.top - 52) + 'px';
+      tb.style.left = Math.max(8, Math.min(r.left, innerWidth - 270)) + 'px';
+      tb.classList.add('on');
+    }
+    function hideTb() { tbTimer = setTimeout(() => tb.classList.remove('on'), 160); }
+
+    document.addEventListener('focusin', e => {
+      if (isOn && 'ed' in e.target.dataset) showTb(e.target);
+    });
+    document.addEventListener('focusout', e => {
+      if ('ed' in e.target.dataset) hideTb();
+    });
+    document.addEventListener('selectionchange', () => {
+      if (!isOn) return;
+      const s = getSelection();
+      if (!s || s.isCollapsed) return;
+      const n = s.getRangeAt(0).commonAncestorContainer;
+      const edEl = (n.nodeType === 3 ? n.parentElement : n).closest('[data-ed]');
+      if (edEl) showTb(edEl);
+    });
+    tb.addEventListener('mouseenter', () => clearTimeout(tbTimer));
+    tb.addEventListener('mouseleave', hideTb);
+
+    // 툴바 버튼 동작
+    tb.addEventListener('mousedown', e => {
+      e.preventDefault();
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const cmd = btn.dataset.cmd;
+      if (cmd) { document.execCommand(cmd, false); return; }
+      if (btn.id === 'tb-link') {
+        const s = getSelection();
+        if (!s || s.isCollapsed) {
+          alert('링크를 달 텍스트를 먼저 드래그해서 선택해줘!');
+          return;
+        }
+        const url = prompt('URL을 입력해줘 (예: https://instagram.com/minjaja.pdf)', 'https://');
+        if (url && url !== 'https://') document.execCommand('createLink', false, url);
+      }
+      if (btn.id === 'tb-rm') document.execCommand('unlink', false);
+    });
+
+    // HTML 저장 (다운로드)
+    function save() {
+      // 편집 UI 임시 분리
+      fab.remove(); banner.remove(); tb.remove(); imgInput.remove();
+      document.body.classList.remove('edit-mode');
+      document.querySelectorAll('[data-ed]').forEach(el => {
+        el.contentEditable = 'false';
+        delete el.dataset.ed;
+      });
+      document.querySelectorAll('[data-gi-ready]').forEach(el => delete el.dataset.giReady);
+
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      // 편집 UI 복원
+      document.body.append(fab, banner, tb, imgInput);
+      document.body.classList.add('edit-mode');
+      document.querySelectorAll(EDITABLE_SEL).forEach(el => {
+        if (el.closest('#edit-fab,#edit-banner,#edit-tb')) return;
+        el.contentEditable = 'true'; el.spellcheck = false; el.dataset.ed = '';
+      });
+
+      // 파일 다운로드
+      const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'portfolio.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    fab.addEventListener('click', () => setOn(!isOn));
+    document.getElementById('eb-done').addEventListener('click', () => setOn(false));
+    document.getElementById('eb-save').addEventListener('click', save);
+  })();
+
+  // Counter animation
+  document.querySelectorAll('.stat-number').forEach(el => {
+    const co = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      const small = el.querySelector('small');
+      const unit = small ? small.outerHTML : '';
+      const target = parseInt(el.textContent);
+      if (isNaN(target)) return;
+      let start = null;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / 900, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.innerHTML = Math.round(eased * target) + unit;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      co.unobserve(el);
+    }, { threshold: 0.5 });
+    co.observe(el);
+  });
+</script>
+</body>
+</html>
